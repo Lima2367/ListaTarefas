@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tarefas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+ <script>
+        let  tarefas = [
+            {tarefa: "",
+            hora: ""}
+        ];
+
+
+
+
+        function Add() {
+            tarefa = prompt("Digite o nome da tarefa que deseja adicionar:")
+            hora = prompt("Digite o horário da tarefa que deseja adicionar:")
+            tarefas.push({tarefa: tarefa, hora: hora})
+            document.getElementById("tarefas").innerHTML += "<p class='card'>" + tarefas[tarefas.length -1].tarefa + " - " + tarefas[tarefas.length -1].hora + "</p>"
+        }
+
+
+
+
+        function Remove() {
+            tarefas.pop();
+            document.getElementById("tarefas").innerHTML = "";
+            for (x = 0; x < tarefas.length; x++) {
+                document.getElementById("tarefas").innerHTML += "<p>" + tarefas[x] + "</p>";
+            }
+        }
+
+
+
+
+        function Sort() {
+            tarefas.sort();
+            document.getElementById("tarefas").innerHTML = "";
+            for (x = 0; x < tarefas.length; x++) {
+                document.getElementById("tarefas").innerHTML += "<p>" + tarefas[x] + "</p>";
+            }
+        }
+
+
+
+
+    </script>
+ 
+<body>
+    <header class="titulo">
+        <h1>Lista de tarefas</h1>
+    </header>
+    <div class="conteiner">
+        <div id="tarefas">
+            <h2>Suas tarefas</h2>
+           
+        </div>
+        <div class="acoes">
+            <button onclick="Add()">Adicionar</button>
+ 
+            <button onclick="Remove()">Excluir</button>
+ 
+            <button onclick="Sort()">Listar</button>
+        </div>
+    </div>
+</body>
+</html>
+
